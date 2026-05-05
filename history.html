@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Література к. XVIII – п. ХХ ст.</title>
+    <style>
+        @import url('[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap)');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #f8d568;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a8a8a8;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-tab {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 30px;
+            color: #e8e8e8;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(248, 213, 104, 0.3);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #f8d568, #e8b923);
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .question-counter {
+            font-size: 1rem;
+            color: #f8d568;
+        }
+        
+        .score-display {
+            font-size: 1rem;
+            color: #4ade80;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #f8d568, #e8b923);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .option:hover:not(.disabled) {
+            background: rgba(248, 213, 104, 0.2);
+            border-color: rgba(248, 213, 104, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .option.correct {
+            background: rgba(74, 222, 128, 0.3);
+            border-color: #4ade80;
+        }
+        
+        .option.incorrect {
+            background: rgba(248, 113, 113, 0.3);
+            border-color: #f87171;
+        }
+        
+        .option.disabled {
+            cursor: not-allowed;
+        }
+        
+        .explanation {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(248, 213, 104, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #f8d568;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .next-btn {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #f8d568, #e8b923);
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .next-btn.show {
+            display: inline-block;
+        }
+        
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(248, 213, 104, 0.3);
+        }
+        
+        /* Results */
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .results-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #f8d568;
+            margin-bottom: 20px;
+        }
+        
+        .results-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 20px;
+        }
+        
+        .results-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #a8a8a8;
+        }
+        
+        .restart-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #f8d568, #e8b923);
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Timeline Styles */
+        .timeline-container {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #f8d568, #e8b923);
+            border-radius: 2px;
+        }
+        
+        .year-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .year-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: #e8e8e8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .year-btn:hover {
+            background: rgba(248, 213, 104, 0.3);
+            border-color: #f8d568;
+        }
+        
+        .year-btn.active {
+            background: linear-gradient(135deg, #f8d568, #e8b923);
+            color: #1a1a2e;
+            font-weight: 600;
+            border-color: #f8d568;
+        }
+        
+        .fact-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .fact-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #f8d568;
+            margin-bottom: 15px;
+        }
+        
+        .fact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .fact-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #c8c8c8;
+        }
+        
+        .fact-author {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-style: italic;
+            color: #a8a8a8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .timeline-line {
+                left: 20px;
+            }
+            
+            .fact-year {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Література</h1>
+            <p class="subtitle">Кінець XVIII – початок ХХ століття</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('quiz')">🎯 Вікторина</button>
+            <button class="nav-tab" onclick="showSection('timeline')">📅 Цікаві факти</button>
+        </div>
+        
+        <section id="quiz" class="section active">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <span class="question-counter">Питання <span id="current">1</span>/20</span>
+                    <span class="score-display">Бали: <span id="score">0</span></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div id="question-area">
+                    <p class="question-text" id="question"></p>
+                    <div class="options" id="options"></div>
+                    <div class="explanation" id="explanation"></div>
+                    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Далі →</button>
+                </div>
+                <div id="results" class="results" style="display: none;">
+                    <h2 class="results-title">🎉 Вікторину завершено!</h2>
+                    <div class="results-score"><span id="final-score">0</span>/20</div>
+                    <p class="results-message" id="results-message"></p>
+                    <button class="restart-btn" onclick="restartQuiz()">Пройти знову</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="timeline" class="section">
+            <div class="year-selector" id="year-selector"></div>
+            <div class="fact-card" id="fact-card"></div>
+        </section>
+    </div>
+
+    <script>
+        // Quiz Data
+        const questions = [
+            {
+                question: "Хто є автором поеми «Енеїда» — першого твору нової української літератури?",
+                options: ["Григорій Сковорода", "Іван Котляревський", "Тарас Шевченко", "Леся Українка"],
+                correct: 1,
+                explanation: "Іван Котляревський написав «Енеїду» (1798), яка вважається початком нової української літератури."
+            },
+            {
+                question: "У якому році вийшла друком перша частина «Енеїди»?",
+                options: ["1789", "1798", "1805", "1812"],
+                correct: 1,
+                explanation: "Перша частина «Енеїди» вийшла друком у 1798 році без відома автора."
+            },
+            {
+                question: "Який літературний напрям домінував у європейській літературі кінця XVIII століття?",
+                options: ["Реалізм", "Модернізм", "Класицизм та сентименталізм", "Постмодернізм"],
+                correct: 2,
+                explanation: "Класицизм і сентименталізм були провідними напрямами кінця XVIII століття."
+            },
+            {
+                question: "Хто написав збірку «Кобзар», що вийшла у 1840 році?",
+                options: ["Іван Франко", "Тарас Шевченко", "Пантелеймон Куліш", "Марко Вовчок"],
+                correct: 1,
+                explanation: "«Кобзар» — перша збірка поезій Тараса Шевченка, видана 1840 року."
+            },
+            {
+                question: "Який жанр започаткував Григорій Квітка-Основ'яненко в українській літературі?",
+                options: ["Драма", "Прозова повість", "Поема", "Байка"],
+                correct: 1,
+                explanation: "Квітка-Основ'яненко є засновником української художньої прози («Маруся», «Конотопська відьма»)."
+            },
+            {
+                question: "Хто з українських письменників був засланий до Орської фортеці з забороною писати й малювати?",
+                options: ["Іван Франко", "Леся Українка", "Тарас Шевченко", "Михайло Коцюбинський"],
+                correct: 2,
+                explanation: "Тарас Шевченко був засланий у 1847 році з жорстокою забороною писати й малювати."
+            },
+            {
+                question: "Яка п'єса Івана Котляревського вважається першою українською оперою?",
+                options: ["«Москаль-чарівник»", "«Наталка Полтавка»", "«Енеїда»", "«Сватання на Гончарівці»"],
+                correct: 1,
+                explanation: "«Наталка Полтавка» (1819) — перша українська музична драма (опера)."
+            },
+            {
+                question: "Хто є автором повісті «Микола Джеря»?",
+                options: ["Панас Мирний", "Іван Нечуй-Левицький", "Іван Франко", "Борис Грінченко"],
+                correct: 1,
+                explanation: "«Микола Джеря» — соціально-побутова повість Івана Нечуя-Левицького (1878)."
+            },
+            {
+                question: "Який літературний напрям представляв Іван Франко?",
+                options: ["Романтизм", "Класицизм", "Реалізм", "Бароко"],
+                correct: 2,
+                explanation: "Іван Франко — представник критичного реалізму в українській літературі."
+            },
+            {
+                question: "Хто написав драму-феєрію «Лісова пісня»?",
+                options: ["Ольга Кобилянська", "Леся Українка", "Марко Вовчок", "Наталя Кобринська"],
+                correct: 1,
+                explanation: "«Лісова пісня» (1911) — найвідоміший твір Лесі Українки."
+            },
+            {
+                question: "Який твір Михайла Коцюбинського вважається вершиною українського імпресіонізму?",
+                options: ["«Fata morgana»", "«Тіні забутих предків»", "«Intermezzo»", "«Дорогою ціною»"],
+                correct: 2,
+                explanation: "«Тіні забутих предків» (1911) — шедевр українського імпресіонізму."
+            },
+            {
+                question: "Хто є автором роману «Хіба ревуть воли, як ясла повні?»?",
+                options: ["Іван Франко", "Панас Мирний та Іван Білик", "Борис Грінченко", "Іван Нечуй-Левицький"],
+                correct: 1,
+                explanation: "Роман написали брати Панас Мирний та Іван Білик (1880)."
+            },
+            {
+                question: "Який альманах 1834 року відіграв важливу роль у становленні романтизму в Україні?",
+                options: ["«Кобзар»", "«Русалка Дністрова»", "«Зоря»", "«Молодик»"],
+                correct: 1,
+                explanation: "«Русалка Дністрова» (1837) — альманах «Руської трійці», важливий для українського романтизму."
+            },
+            {
+                question: "Хто входив до літературного угруповання «Руська трійця»?",
+                options: ["Шевченко, Куліш, Костомаров", "Шашкевич, Вагилевич, Головацький", "Франко, Коцюбинський, Стефаник"],
+                correct: 1,
+                explanation: "«Руська трійця» — Маркіян Шашкевич, Іван Вагилевич, Яків Головацький."
+            },
+            {
+                question: "Який твір Лесі Українки присвячений темі боротьби за свободу?",
+                options: ["«Лісова пісня»", "«Бояриня»", "«Кассандра»", "Усі перелічені"],
+                correct: 3,
+                explanation: "Усі ці твори Лесі Українки порушують тему боротьби за свободу."
+            },
+            {
+                question: "Хто написав новелу «Камінний хрест»?",
+                options: ["Михайло Коцюбинський", "Василь Стефаник", "Ольга Кобилянська", "Марко Черемшина"],
+                correct: 1,
+                explanation: "«Камінний хрест» (1900) — шедевр новелістики Василя Стефаника."
+            },
+            {
+                question: "Який жанр переважає у творчості Василя Стефаника?",
+                options: ["Роман", "Поема", "Психологічна новела", "Драма"],
+                correct: 2,
+                explanation: "Василь Стефаник — майстер психологічної новели про життя селян."
+            },
+            {
+                question: "Хто є автором повісті «Земля»?",
+                options: ["Ольга Кобилянська", "Леся Українка", "Марко Вовчок", "Уляна Кравченко"],
+                correct: 0,
+                explanation: "«Земля» (1902) — соціально-психологічна повість Ольги Кобилянської."
+            },
+            {
+                question: "Яке справжнє ім'я письменниці Марко Вовчок?",
+                options: ["Лариса Косач", "Марія Вілінська", "Ольга Кобилянська", "Наталя Кобринська"],
+                correct: 1,
+                explanation: "Марко Вовчок — літературний псевдонім Марії Олександрівни Вілінської."
+            },
+            {
+                question: "Хто з письменників був одним із засновників наукового товариства імені Шевченка?",
+                options: ["Михайло Коцюбинський", "Борис Грінченко", "Іван Франко", "Леся Українка"],
+                correct: 2,
+                explanation: "Іван Франко був активним діячем НТШ і зробив величезний внесок у його розвиток."
+            }
+        ];
+
+        // Timeline Facts
+        const facts = [
+            {
+                year: 1794,
+                title: "Завершення «Енеїди»",
+                text: "Іван Котляревський завершив роботу над травестійною поемою «Енеїда». Цікаво, що перші три частини були опубліковані без його відома в 1798 році петербурзьким видавцем Парпурою. Котляревський був обурений — видання містило багато помилок!",
+                author: "Іван Котляревський"
+            },
+            {
+                year: 1798,
+                title: "Народження нової української літератури",
+                text: "Вихід «Енеїди» Івана Котляревського вважається початком нової української літератури. Котляревський переодягнув героїв Вергілія в українські шаровари та показав козацький побут з гумором і любов'ю. Троянці стали запорожцями!",
+                author: "Іван Котляревський"
+            },
+            {
+                year: 1819,
+                title: "Перша українська опера",
+                text: "«Наталка Полтавка» Івана Котляревського стала першою українською музичною драмою. Прем'єра відбулася в Полтаві. Цікавий факт: роль Наталки на прем'єрі грав... чоловік, бо жінкам виступати на сцені тоді було заборонено!",
+                author: "Іван Котляревський"
+            },
+            {
+                year: 1834,
+                title: "Народження генія",
+                text: "У селі Моринці народився Тарас Шевченко. Він став сиротою в 11 років, був кріпаком, але завдяки таланту художника його викупили з неволі. За нього заплатили 2500 рублів — величезну на той час суму!",
+                author: "Тарас Шевченко"
+            },
+            {
+                year: 1837,
+                title: "«Русалка Дністрова»",
+                text: "У Будапешті вийшов альманах «Русалка Дністрова» — збірка «Руської трійці». Австрійська цензура конфіскувала майже весь тираж (800 із 1000 примірників), але кілька книжок таємно потрапили в Україну. Це був справжній прорив!",
+                author: "Руська трійця"
+            },
+            {
+                year: 1840,
+                title: "Перший «Кобзар»",
+                text: "У Петербурзі вийшла перша збірка Тараса Шевченка «Кобзар» — лише 8 віршів на 21 сторінці! Тираж був 1000 примірників. Книжка коштувала 2 рублі, але швидко стала бібліографічною рідкістю.",
+                author: "Тарас Шевченко"
+            },
+            {
+                year: 1847,
+                title: "Заслання Шевченка",
+                text: "Тараса Шевченка заарештували за участь у Кирило-Мефодіївському братстві та засудили до солдатчини з жорстокою забороною «писати й малювати». 10 років заслання не зламали поета — він таємно писав вірші й ховав їх у чоботях!",
+                author: "Тарас Шевченко"
+            },
+            {
+                year: 1856,
+                title: "Перша книга Франка",
+                text: "Народився Іван Франко у с. Нагуєвичі. Він став найплодовитішим українським письменником: понад 6000 творів! Франко знав 14 мов, а його бібліотека налічувала понад 10 000 томів.",
+                author: "Іван Франко"
+            },
+            {
+                year: 1871,
+                title: "Народження Лесі Українки",
+                text: "У Новограді-Волинському народилася Лариса Косач (Леся Українка). Вона почала писати вірші з 9 років, а в 13 надрукувала перший вірш. Попри важку хворобу (туберкульоз кісток), створила понад 20 драматичних творів!",
+                author: "Леся Українка"
+            },
+            {
+                year: 1880,
+                title: "Великий соціальний роман",
+                text: "Вийшов роман Панаса Мирного та Івана Білика «Хіба ревуть воли, як ясла повні?» Цікаво, що Панас Мирний працював податковим інспектором і писав під псевдонімом, бо чиновникам заборонялося друкуватися!",
+                author: "Панас Мирний"
+            },
+            {
+                year: 1898,
+                title: "Ювілей Франка",
+                text: "Урочисто відзначено 25-річчя літературної діяльності Івана Франка. До ювілею вийшло зібрання його творів. На той час Франко вже написав понад 4000 творів різних жанрів!",
+                author: "Іван Франко"
+            },
+            {
+                year: 1900,
+                title: "«Камінний хрест» Стефаника",
+                text: "Василь Стефаник написав новелу «Камінний хрест» — історію про еміграцію галицьких селян. Сам Стефаник писав надзвичайно повільно, іноді над одним абзацом працював тижнями. Його називали «майстром болю».",
+                author: "Василь Стефаник"
+            },
+            {
+                year: 1902,
+                title: "«Земля» Кобилянської",
+                text: "Ольга Кобилянська опублікувала повість «Земля». Письменниця була самоукою — через бідність не мала змоги здобути освіту, але вивчила кілька мов і стала однією з найвидатніших українських письменниць.",
+                author: "Ольга Кобилянська"
+            },
+            {
+                year: 1911,
+                title: "«Лісова пісня» та «Тіні забутих предків»",
+                text: "Цей рік став знаковим: Леся Українка написала «Лісову пісню» всього за 10-12 днів, а Михайло Коцюбинський створив «Тіні забутих предків». Обидва твори стали вершинами українського модернізму!",
+                author: "Леся Українка, М. Коцюбинський"
+            },
+            {
+                year: 1913,
+                title: "Смерть Лесі Українки",
+                text: "1 серпня в Сурамі (Грузія) померла Леся Українка. Їй було лише 42 роки. Незважаючи на тяжку хворобу, вона залишила величезну творчу спадщину: близько 200 віршів, 20 драматичних творів, переклади.",
+                author: "Леся Українка"
+            }
+        ];
+
+        // Quiz Logic
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+            document.getElementById('current').textContent = currentQuestion + 1;
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('progress').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                optDiv.textContent = opt;
+                optDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optDiv);
+            });
+            
+            document.getElementById('explanation').classList.remove('show');
+            document.getElementById('next-btn').classList.remove('show');
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+            
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === index) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            if (index === q.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+            
+            document.getElementById('explanation').textContent = q.explanation;
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('next-btn').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= questions.length) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('question-area').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('final-score').textContent = score;
+            
+            let message = '';
+            const percent = (score / questions.length) * 100;
+            if (percent >= 90) message = '🏆 Чудово! Ви справжній знавець української літератури!';
+            else if (percent >= 70) message = '📚 Добре! Ви маєте гарні знання, але є куди рости!';
+            else if (percent >= 50) message = '📖 Непогано! Радимо перечитати кілька творів!';
+            else message = '📕 Варто більше читати української класики!';
+            
+            document.getElementById('results-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').textContent = 0;
+            document.getElementById('question-area').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Timeline Logic
+        function initTimeline() {
+            const selector = document.getElementById('year-selector');
+            facts.forEach((fact, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'year-btn' + (index === 0 ? ' active' : '');
+                btn.textContent = fact.year;
+                btn.onclick = () => showFact(index);
+                selector.appendChild(btn);
+            });
+            showFact(0);
+        }
+
+        function showFact(index) {
+            const fact = facts[index];
+            document.querySelectorAll('.year-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            document.getElementById('fact-card').innerHTML = `
+                <div class="fact-year">${fact.year}</div>
+                <h3 class="fact-title">${fact.title}</h3>
+                <p class="fact-text">${fact.text}</p>
+                <p class="fact-author">— ${fact.author}</p>
+            `;
+        }
+
+        // Initialize
+        loadQuestion();
+        initTimeline();
+    </script>
+</body>
+</html>
